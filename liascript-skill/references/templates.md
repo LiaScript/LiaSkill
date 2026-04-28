@@ -92,7 +92,7 @@ Question 2: ...
 
 ## Programming Tutorial Template
 
-```markdown
+````markdown
 <!--
 author:   Your Name
 version:  1.0.0
@@ -187,7 +187,7 @@ def rectangle_area(width, height):
 print(rectangle_area(5, 3))  # Should print 15
 ```
 @Pyodide.eval
-```
+````
 
 ---
 
@@ -425,6 +425,221 @@ Congratulations on completing the assessment!
 
 Review any questions you found difficult and revisit the relevant course sections.
 ```
+
+---
+
+## Data Visualization Template
+
+````markdown
+<!--
+author:   Your Name
+version:  1.0.0
+language: en
+narrator: US English Female
+
+comment:  Explore and understand [dataset topic] through interactive charts.
+-->
+
+# [Topic] Data Exploration
+
+## Overview
+
+--{{0}}--
+In this course we explore [dataset topic] using interactive visualizations.
+Switch between the table and chart views using the icon in the top-right of each table.
+
+## Bar Chart: Comparing Categories
+
+<!-- data-type="BarChart" data-title="[Title]" data-xlabel="Category" data-ylabel="Value" data-show -->
+| Category   | Value |
+|------------|------:|
+| Group A    |    42 |
+| Group B    |    78 |
+| Group C    |    55 |
+| Group D    |    91 |
+
+## Line Plot: Trends Over Time
+
+<!-- data-type="LinePlot" data-title="Trend Over Time" data-xlabel="Year" data-ylabel="Units" data-show -->
+| Year | Series A | Series B |
+|-----:|---------:|---------:|
+| 2020 |       12 |        8 |
+| 2021 |       18 |       14 |
+| 2022 |       27 |       19 |
+| 2023 |       35 |       28 |
+
+## Geographic Map
+
+<!-- data-type="map" data-src="https://code.highcharts.com/mapdata/custom/europe.geo.json" data-title="Values by Country" data-show -->
+| Country | Value |
+|---------|------:|
+| Germany |    82 |
+| France  |    67 |
+| Spain   |    47 |
+
+## Interactive Calculator
+
+Adjust the slider to explore the relationship:
+
+$x =$ <script input="range" min="1" max="100" value="10" output="x">@input</script>
+
+Result: <script run-once>
+let x = @input(`x`)
+"$y = " + (x * x) + "$"
+</script>
+
+## Quiz: Reading Charts
+
+Looking at the bar chart above, which category had the highest value?
+
+[( )] Group A
+[( )] Group B
+[( )] Group C
+[(X)] Group D
+[[?]] Check the bar heights in the chart view.
+***
+Group D had the highest value at 91.
+***
+````
+
+---
+
+## Multilingual Course Template
+
+````markdown
+<!--
+author:   Your Name
+version:  1.0.0
+language: en
+narrator: US English Female
+
+translateWithGoogle: false
+translation: Deutsch translations/de.md
+
+comment:  [Course topic] — available in multiple languages with native TTS narration.
+-->
+
+# [Course Title]
+
+## Introduction
+
+--{{0}}--
+Welcome to this course. The content is available in English with text-to-speech narration.
+
+--{{0 German Female}}--
+Willkommen zu diesem Kurs. Der Inhalt ist auf Englisch verfügbar, aber dieser Kommentar wird auf Deutsch gesprochen.
+
+Content of the introduction slide here.
+
+## Vocabulary: Greetings
+
+| English       | Deutsch         | Español          | Audio (EN) | Audio (DE) |
+|---------------|-----------------|------------------|------------|------------|
+| Hello         | Hallo           | Hola             | {!> US English Female}{Hello} | {!> German Female}{Hallo} |
+| Good morning  | Guten Morgen    | Buenos días      | {!> US English Female}{Good morning} | {!> German Female}{Guten Morgen} |
+| Thank you     | Danke           | Gracias          | {!> US English Female}{Thank you} | {!> German Female}{Danke} |
+| Goodbye       | Auf Wiedersehen | Adiós            | {!> US English Female}{Goodbye} | {!> German Female}{Auf Wiedersehen} |
+
+## Quiz: Match the Translation
+
+How do you say "Thank you" in German?
+
+[( )] Hallo
+[( )] Guten Morgen
+[(X)] Danke
+[( )] Auf Wiedersehen
+
+## Reading: Short Passage
+
+--{{0 US English Female}}--
+Read along as the passage is narrated in English.
+
+The quick brown fox jumps over the lazy dog.
+This sentence contains every letter of the English alphabet.
+
+--{{1 German Female}}--
+Jetzt hören Sie die deutsche Übersetzung.
+
+     {{1}}
+*Der schnelle braune Fuchs springt über den faulen Hund.*
+````
+
+---
+
+## Classroom / Collaborative Template
+
+````markdown
+<!--
+author:   Your Name
+version:  1.0.0
+language: en
+narrator: US English Female
+
+comment:  An interactive session designed for real-time classroom use with synchronized quizzes and surveys.
+
+classroom: enable
+-->
+
+# [Session Title]
+
+> **Before you begin:** Open the classroom by clicking the share button and entering the room name your instructor provides.
+> All quiz and survey responses will be anonymously aggregated for the group.
+
+## Warm-Up Survey
+
+How familiar are you with today's topic?
+
+- [(1 - Not at all)] I have never heard of it
+- [(2 - A little)]   I have heard the term
+- [(3 - Somewhat)]   I understand the basics
+- [(4 - Very)]       I use it regularly
+
+## Collaborative Code
+
+Everyone in the classroom can edit this snippet together:
+
+```javascript
+// Edit this code — changes sync to all connected peers
+function greet(name) {
+  return "Hello, " + name + "!";
+}
+
+console.log(greet("class"));
+```
+<script>@input</script>
+
+## Poll: Quick Check
+
+Which option best describes [concept]?
+
+<!-- data-randomize -->
+- [(X)] Correct description
+- [( )] Plausible but wrong
+- [( )] Clearly wrong
+- [( )] Clearly wrong
+
+## Open Question
+
+What is your biggest takeaway from today?
+
+    [[___ ___ ___]]
+
+## Wrap-Up
+
+--{{0}}--
+Thanks for participating. The aggregated results from your quizzes and surveys are visible to the instructor in real time.
+
+Review the key points before we close:
+
+     {{1}}
+- Point 1
+
+     {{2}}
+- Point 2
+
+     {{3}}
+- Point 3
+````
 
 ---
 
