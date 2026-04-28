@@ -1045,9 +1045,20 @@ sharing:   false (hide the share button)
 
 persistent: true (keep slide DOM alive when navigating away)
 
+translateWithGoogle: false (disable Google auto-translation)
+translation: Deutsch translations/German.md (link to translated version)
+
+font:       Noto Sans, Roboto (load Google Fonts by name)
+repository: https://github.com/user/repo (link to course source)
+edit:       true (show edit button linking to the live editor with the course source loaded)
+
 import:   URL to import macros from another course
 link:     URL to external CSS
 script:   URL to external JavaScript
+
+@onload
+// JS executed once when the course initializes
+@end
 -->
 ```
 
