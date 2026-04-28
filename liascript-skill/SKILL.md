@@ -141,16 +141,10 @@ Which are programming languages?
 
 ### Selection Quiz (Dropdown)
 
-Inline dropdown — wrap the correct option in parentheses:
+Inline dropdown — wrap the correct option in `(...)`, options separated by `|`:
 
 ```markdown
 The sky is usually [[ (blue) | red | green ]].
-```
-
-Selections work inline within a sentence, not as a standalone block. Options are separated by `|` and the correct one is wrapped in `(...)`:
-
-```markdown
-Water consists of [[ (hydrogen) | oxygen | carbon ]] and oxygen atoms.
 ```
 
 ### Matrix Quiz
@@ -159,16 +153,6 @@ The header row defines the column labels (use `[[ ]]` double brackets to wrap th
 
 - `( )` / `(X)` → **single-choice** (radio button) — only one answer per row
 - `[ ]` / `[X]` → **multi-choice** (checkbox) — multiple answers per row
-
-```markdown
-[[male (der)] (female [die]) [neuter (das)]]
-[    [X]           [ ]             [ ]     ]  Mann - German for man
-[    ( )           (X)             ( )     ]  Frau - German for woman
-[    [X]           [ ]             [ ]     ]  Junge - German for boy
-[    ( )           ( )             (X)     ]  Mädchen - German for girl
-```
-
-Single-choice example (all rows use `( )`):
 
 ```markdown
 [[Berlin] [Paris] [Rome]]
@@ -189,44 +173,14 @@ The fastest land animal is the [[ (cheetah) | lion | tiger ]].
 
 ### Gap Text in Any Block
 
-Gap-text quizzes (`[[answer]]` and `[[(correct)|wrong|wrong]]`) work inside any Markdown block, not just paragraphs:
-
-**Styled paragraph** — Markdown formatting wraps the inputs:
+Gap-text works inside any Markdown block — tables, blockquotes, styled paragraphs, even alongside ASCII art:
 
 ```markdown
-__I (learn) [[ have been learning ]] English for seven years now.__
-But last year I (not / work) [[ was not working ]] hard enough,
-that's why my marks (not / be) _[[ were not ]]_ really that good.
-```
-
-**Blockquote** — attribution as a selection:
-
-```markdown
-> "The only way to do great work is to love what you do."
->
-> -- By [[ Dieter Nuhr | (Steve Jobs) | Homer Simpson ]]
-```
-
-**Table** — entire rows of fill-in-the-blank:
-
-```markdown
-| Verb   | Person | Präsens  | Partizip II |
-|--------|:------:|:--------:|:-----------:|
+| Verb   | Person | Präsens     | Partizip II    |
+|--------|:------:|:-----------:|:--------------:|
 | gehen  | Ich    | [[ werde ]] | [[ gegangen ]] |
 | sagen  | Du     | [[ wirst ]] | [[ gesagt ]]   |
 ```
-
-**Alongside ASCII art** — quiz below a diagram:
-
-````markdown
-``` ascii
-.----------.      .----------.
-| ⭐       |      |  ⭐ ⭐   |
-'----------'      '----------'
-```
-
-[[ 1 ]] + [[ 2 ]] = [[ 3 ]]
-````
 
 ### Generic Quiz (Script-Driven)
 
@@ -239,36 +193,21 @@ Use `[[!]]` for fully custom quiz logic. There is **no input field** — the scr
 </script>
 ```
 
-`@input` is only set when the learner clicks the **resolve** button (its value becomes `"true"`), not from any text field. Use `[[!]]` for challenges where the developer controls state externally, checks external APIs, or defines custom interaction via other scripts.
+The script's last expression must evaluate to `true` (correct) or `false` (incorrect). Use for custom validation, external API checks, or developer-controlled state.
 
 ### Quiz Configuration
 
-Add a comment **directly above the quiz options** (not above the question) to control behavior. Each attribute goes in its own comment:
+Add a comment **directly above the quiz options** (not above the question):
 
 ```markdown
-Are the options shuffled?
-
-<!-- data-randomize -->
-- [(X)] Yes
-- [( )] No
-
-What happens after 3 wrong answers?
-
-<!-- data-max-trials="3" -->
-[( )] Nothing
-[(X)] The quiz auto-solves
-
-Can you find the solution button?
-
-<!-- data-solution-button="off" -->
-[( )] YES
-[(X)] NO
+<!-- data-randomize data-max-trials="3" data-solution-button="off" -->
+[(X)] Correct
+[( )] Wrong
 ```
 
-- `data-randomize` — shuffle option order on each load
+- `data-randomize` — shuffle options on each load
 - `data-max-trials="3"` — auto-solve after N wrong attempts
-- `data-solution-button="off"` — hide the solve button entirely
-- `data-solution-button="3"` — show solve button only after 3 failed attempts
+- `data-solution-button="off"` — hide the solve button (`"3"` = show after 3 fails)
 
 ### Quiz Hints & Explanations
 
@@ -349,28 +288,19 @@ A range hides the content after the end step:
 This {1-2}{appears at step 1, gone at step 3} continues.
 ```
 
-### Combined Animation + Auto-Play TTS
+### Combined Animation + TTS
 
-Add `|>` to an animation step to both reveal the block AND read it aloud at that step:
+Use `{{1 |>}}` to reveal a block AND auto-play TTS at that step. Or pair a block tag with a narrator comment for the same step:
 
 ```markdown
      {{1 |>}}
 This appears at step 1 and is spoken automatically.
 
-     {{2 |>}}
-This appears at step 2 and is also spoken.
-```
+     {{2}}
+This block appears at step 2.
 
-### Combined Animation + TTS
-
-A single step number triggers both a visual reveal and spoken text at the same time:
-
-```markdown
-     {{1}}
-This block appears at step 1.
-
---{{1}}--
-And this is spoken aloud at step 1.
+--{{2}}--
+And this is spoken aloud at step 2.
 ```
 
 ### CSS Transition Animations (animate.css)
@@ -540,14 +470,6 @@ Place multiple media items in a single paragraph (no blank lines between them):
 ![Image 1](url1)
 ![Image 2](url2)
 ![Image 3](url3)
-```
-
-Mix images, audio, and video freely in one gallery:
-
-```markdown
-![Photo](img.jpg)
-?[Audio](audio.mp3)
-!?[Video](https://www.youtube.com/watch?v=VIDEO_ID)
 ```
 
 ---
@@ -783,18 +705,7 @@ Surveys are quizzes without a correct answer. Use **4-space indentation** (or a 
 
 ### Single-Choice Survey
 
-Use a number or label inside `(...)` as the variable identifier:
-
-```markdown
-How satisfied are you?
-
-    [(1)] Very satisfied
-    [(2)] Satisfied
-    [(3)] Neutral
-    [(4)] Unsatisfied
-```
-
-Or use descriptive labels (shown as categorical values in classroom mode):
+Use a label inside `(...)` as the variable identifier. Numbers plot as distributions in classroom mode; text labels show as categorical values:
 
 ```markdown
 How satisfied are you?
@@ -868,21 +779,14 @@ $$
 
 ## Footnotes
 
-Attach a marker in the text and define the body at the end of the section. The marker can be a number, word, or emoji:
-
 ```markdown
-Something[^1] important[^2] to note[^🦶].
+Something important[^1] to note[^🦶].
 
-[^1]: **Something** is a concept in ontology referring to any entity.
-
-[^2]: > Blockquotes and other Markdown elements work inside footnotes too.
-
-[^🦶]: Any marker works — numbers are just a convention.
+[^1]: Footnote content — supports full Markdown.
+[^🦶]: Any marker works: numbers, words, or emoji.
 ```
 
-Clicking a footnote marker opens it in a modal. In Textbook mode footnotes are shown inline at the bottom of the section.
-
-**Inline footnote** — for short single-line notes, skip the definition block:
+Inline footnote (no definition block needed):
 
 ```markdown
 See the W3C spec[^spec](The Web standard defining HTML5 semantics).
@@ -952,100 +856,39 @@ All combinable with standard bold/italic: `**~~bold underline~~**`, `*^italic su
 
 Single and double quotes are auto-converted to typographic curly quotes based on the course `language:` setting. To override per-block use `<q lang="de">...</q>`.
 
-### Arrow Shortcuts
-
-```markdown
--> ->> >-> <- <-< <<- <-> => <= <=>
---> <-- <--> ==> <== <==>
-~> <~
-```
-
-### Smiley Shortcuts
-
-```markdown
-:-) ;-) :-D :-O :-( :-| :-/ :-P :-* :') :'(
-```
+LiaScript also converts arrow shortcuts (`->`, `=>`, `<->`, `-->`, etc.) and smileys (`:-)`). See `references/advanced.md` for the full list.
 
 ---
 
 ## Metadata Reference
 
-Essential header fields:
-
 ```markdown
 <!--
-author:   Name (required for credit)
+author:   Name
 email:    email@example.com
-version:  1.0.0 (major.minor.patch)
-language: en (UI language: en, de, fr, es, etc.)
-narrator: US English Female (TTS voice)
+version:  1.0.0
+language: en
+narrator: US English Female
 
-comment:  Course description for preview cards
-
+comment:  Course description (shown in preview cards)
 logo:     URL to course logo/image
-icon:     URL to custom icon
 
-mode:     Presentation (default mode)
-dark:     true (default to dark theme)
-
-classroom: disable (hide the real-time classroom button)
-sharing:   false (hide the share button)
-
-persistent: true (keep slide DOM alive when navigating away)
-
-translateWithGoogle: false (disable Google auto-translation)
-translation: Deutsch translations/German.md (link to translated version)
-
-font:       Noto Sans, Roboto (load Google Fonts by name)
-repository: https://github.com/user/repo (link to course source)
-edit:       true (show edit button linking to the live editor with the course source loaded)
-
-import:   URL to import macros from another course
-import:   URL to a second template (multiple allowed)
-link:     URL to external CSS
-link:     URL to a second stylesheet (multiple allowed)
-script:   URL to external JavaScript
-script:   URL to a second script (multiple allowed)
-
-@onload
-// JS executed once when the course initializes
-@end
+import:   URL to macro template (multiple allowed)
 -->
 ```
 
+For additional fields (`mode`, `dark`, `classroom`, `font`, `persistent`, `link`, `script`, `@onload`, etc.) see `references/advanced.md`.
+
 ---
 
-## Best Practices for Course Creation
+## Best Practices
 
-### 1. Structure First
-- Plan your sections before writing content
-- Each `#` section = one "slide" or learning unit
-- Use `##` subsections to organize within slides
+- Each `#` heading = one slide; use `##`/`###` within slides
+- Indent animation tags 4+ spaces: `     {{1}}`
 
-### 2. Progressive Disclosure
-- Use animations to reveal content gradually
-- Don't overwhelm learners with too much at once
-- `     {{1}}`, `     {{2}}` (indented 4+ spaces) to sequence information
-
-### 3. Active Learning
-- Add quizzes after each major concept
-- Use hints and explanations generously
-- Mix quiz types for engagement
-
-### 4. Accessibility
-- Provide alt text for images
-- Use narrator comments for audio description
-- Structure content logically with headings
-
-### 5. Engagement
-- Include multimedia where relevant
-- Add ASCII diagrams for technical concepts
-- Use galleries for visual topics
-
-### 6. Testing Your Course
-- Preview at: https://liascript.github.io/course/?YOUR_URL
-- Use the LiveEditor: https://liascript.github.io/LiveEditor/
-- Test all three display modes
+- Include narrator comments for accessibility
+- Provide alt text for all images
+- Preview at https://liascript.github.io/LiveEditor/ and test all three display modes
 
 ---
 
@@ -1056,9 +899,9 @@ When generating LiaScript courses:
 1. **Always include a complete header** with author, language, narrator, and comment
 2. **Use proper blank line spacing** - LiaScript is whitespace-sensitive
 3. **Test quiz syntax carefully** - brackets and parentheses must be exact
-4. **Include narrator comments** for key explanations (improves accessibility)
-5. **Add hints to quizzes** to help struggling learners
-6. **Use animations sparingly** - they should enhance, not distract
-7. **Save as `.md` file** - the course IS the Markdown file
+4. **Use animations sparingly** - they should enhance, not distract
+5. **Save as `.md` file** - the course IS the Markdown file
 
 For complex features (macros, custom scripts, imports), consult `references/advanced.md`.
+For ready-to-use course templates, consult `references/templates.md`.
+For available TTS voices, consult `references/voices.md`.

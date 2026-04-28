@@ -14,6 +14,52 @@ This document covers advanced LiaScript features including macros, scripting, im
 
 ---
 
+## Full Metadata Reference
+
+All available header fields:
+
+```markdown
+<!--
+author:   Name
+email:    email@example.com
+version:  1.0.0
+language: en
+narrator: US English Female
+
+comment:  Course description (shown in preview cards)
+logo:     URL to course logo/image
+icon:     URL to custom favicon
+
+mode:     Presentation  (default mode: Textbook | Presentation | Slides)
+dark:     true          (default to dark theme)
+
+classroom: disable      (hide real-time classroom button; use "enable" in SCORM exports)
+sharing:   false        (hide the share button)
+
+persistent: true        (keep slide DOM alive when navigating away)
+
+translateWithGoogle: false
+translation: Deutsch translations/German.md
+
+font:       Noto Sans, Roboto   (Google Fonts names, comma-separated)
+repository: https://github.com/user/repo
+edit:       true                (show edit button linking to live editor)
+
+import:   URL to macro template
+import:   URL to second template (multiple allowed)
+link:     URL to external CSS
+link:     URL to second stylesheet (multiple allowed)
+script:   URL to external JavaScript
+script:   URL to second script (multiple allowed)
+
+@onload
+// JS executed once when the course initializes
+@end
+-->
+```
+
+---
+
 ## Macros
 
 Macros are reusable text substitutions defined in the header.
@@ -306,6 +352,24 @@ style:
 
 <!-- class="warning" -->
 This is a warning message!
+```
+
+---
+
+## Text Shortcuts
+
+### Arrow Shortcuts
+
+```markdown
+-> ->> >-> <- <-< <<- <-> => <= <=>
+--> <-- <--> ==> <== <==>
+~> <~
+```
+
+### Smiley Shortcuts
+
+```markdown
+:-) ;-) :-D :-O :-( :-| :-/ :-P :-* :') :'(
 ```
 
 ---
