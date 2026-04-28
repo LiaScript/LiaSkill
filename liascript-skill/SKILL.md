@@ -1,0 +1,487 @@
+---
+name: liascript-course
+description: Create fully interactive, offline-capable online courses using LiaScript Markdown. Use this skill whenever users want to create educational content, online courses, e-learning materials, interactive tutorials, quizzes, presentations with animations, or any learning materials. Triggers include mentions of "course", "lesson", "tutorial", "quiz", "learning module", "educational content", "LiaScript", "OER" (Open Educational Resources), "SCORM", "interactive slides", "e-learning", or requests for teaching materials with animations, text-to-speech, or self-assessment. Also use when converting existing documents into interactive learning formats or when users want to add quizzes, surveys, or executable code blocks to educational content.
+---
+
+# LiaScript Course Creator
+
+LiaScript is an extended Markdown dialect that transforms plain text into fully interactive, offline-capable online courses rendered directly in the browser. This skill enables creation of professional educational content with quizzes, animations, text-to-speech, executable code, and more.
+
+## Quick Start
+
+Every LiaScript course is a single Markdown file with a header comment containing metadata:
+
+```markdown
+<!--
+author: Your Name
+email: your@email.com
+version: 1.0.0
+language: en
+narrator: US English Female
+
+comment: A brief description of your course.
+-->
+
+# Course Title
+
+First section content...
+
+## Subsection
+
+More content with interactive elements...
+```
+
+## Core Concepts
+
+### Document Structure
+
+- **Sections**: Created with `#` headings (each becomes a "slide")
+- **Subsections**: Use `##`, `###`, etc. for nested content
+- **Blocks**: Paragraphs, lists, tables, code, etc. separated by blank lines
+
+### Three Display Modes
+
+LiaScript supports three presentation modes users can switch between:
+1. **Textbook**: All content visible, no animations
+2. **Presentation**: Animations with text-to-speech narration
+3. **Slides**: Animations without spoken text (captions shown)
+
+---
+
+## Quizzes
+
+LiaScript provides powerful quiz types. Always place quiz elements on their own line with blank lines before/after.
+
+### Text Input Quiz
+
+```markdown
+What is the capital of France?
+
+[[Paris]]
+```
+
+### Single Choice Quiz
+
+```markdown
+What is 2 + 2?
+
+[( )] 3
+[(X)] 4
+[( )] 5
+```
+
+### Multiple Choice Quiz
+
+```markdown
+Which are programming languages?
+
+[[X]] Python
+[[X]] JavaScript
+[[ ]] HTML
+[[ ]] CSS
+```
+
+### Selection Quiz (Dropdown)
+
+```markdown
+The sky is usually...
+
+[[ blue | (red) | green ]]
+```
+
+Use parentheses around the correct option: `(correct answer)`
+
+### Matrix Quiz
+
+Combine single and multiple choice in a table:
+
+```markdown
+Match the capitals:
+
+[ [Germany] [France] [Italy] ]
+[    (X)      ( )      ( )   ] Berlin
+[    ( )      (X)      ( )   ] Paris  
+[    ( )      ( )      (X)   ] Rome
+```
+
+### Gap Text Quiz
+
+Embed quizzes inline within paragraphs:
+
+```markdown
+The chemical formula for water is [[H2O]] and it consists of 
+[[ (hydrogen) | oxygen | carbon ]] and oxygen atoms.
+```
+
+### Quiz Hints & Explanations
+
+Add hints with `[[?]]` and explanations with `***`:
+
+```markdown
+What year did WW2 end?
+
+[[1945]]
+[[?]] It was in the 1940s
+[[?]] The war ended in Europe in May
+***
+World War 2 ended in 1945, with Victory in Europe 
+Day on May 8th and Victory over Japan Day on September 2nd.
+***
+```
+
+---
+
+## Animations & Effects
+
+### Basic Animations
+
+Use `{{step}}` to show content at specific animation steps:
+
+```markdown
+{{1}}
+This appears on step 1.
+
+{{2}}
+This appears on step 2.
+
+{{3-5}}
+This appears on steps 3-5, then disappears.
+```
+
+### Grouped Animations
+
+Wrap multiple blocks in `****`:
+
+```markdown
+{{1}}
+****
+Everything in here appears together:
+
+- Item 1
+- Item 2
+- A whole table or image
+****
+```
+
+### Inline Effects
+
+```markdown
+This is {{1}}{visible on step 1} and {{2}}{this on step 2}.
+```
+
+---
+
+## Text-to-Speech & Comments
+
+### Narrator Comments
+
+Comments are spoken aloud in Presentation mode:
+
+```markdown
+--{{0}}--
+This is spoken when the slide loads (step 0).
+
+--{{1}}--
+This is spoken when step 1 is triggered.
+```
+
+### Changing Voice
+
+```markdown
+--{{1 UK English Male}}--
+This will be spoken in a British male voice.
+
+--{{2 German Female}}--
+Das wird auf Deutsch gesprochen.
+```
+
+### Playback Button
+
+Add `!>` for a clickable playback button:
+
+```markdown
+{{!>}}
+Click the speaker icon to hear this text read aloud.
+```
+
+### Available Voices
+
+Common voices include:
+- `US English Female`, `US English Male`
+- `UK English Female`, `UK English Male`
+- `German Female`, `German Male`  
+- `French Female`, `French Male`
+- `Spanish Female`, `Spanish Male`
+
+See full list in `references/voices.md`.
+
+---
+
+## Multimedia
+
+### Images
+
+```markdown
+![Alt text](url "Optional title/caption")
+```
+
+### Audio
+
+```markdown
+?[Audio description](url)
+```
+
+### Video
+
+```markdown
+!?[Video description](https://www.youtube.com/watch?v=VIDEO_ID)
+```
+
+Supports: YouTube, Vimeo, PeerTube, DailyMotion, TeacherTube, and direct video files.
+
+### Embedded Content (iframes)
+
+```markdown
+??[Description](https://example.com/interactive-widget)
+```
+
+### Galleries
+
+Place multiple media items in a single paragraph:
+
+```markdown
+![Image 1](url1)
+![Image 2](url2)
+![Image 3](url3)
+```
+
+This creates an automatic gallery.
+
+---
+
+## Tables & Visualizations
+
+### Basic Table
+
+```markdown
+| Header 1 | Header 2 | Header 3 |
+|:---------|:--------:|---------:|
+| Left     | Center   |    Right |
+| Data     |   Data   |     Data |
+```
+
+### Data Visualization
+
+Tables can automatically become charts! Add data and LiaScript visualizes it:
+
+```markdown
+| Year | Sales | Profit |
+|------|------:|-------:|
+| 2020 |   100 |     20 |
+| 2021 |   150 |     35 |
+| 2022 |   200 |     50 |
+```
+
+Users can toggle between table view and chart view.
+
+---
+
+## Code Blocks
+
+### Syntax Highlighted Code
+
+````markdown
+```python
+def hello():
+    print("Hello, World!")
+```
+````
+
+### Executable Code
+
+Add a title and execution macro:
+
+````markdown
+```javascript  runnable.js
+console.log("This code runs in the browser!");
+let x = 5 + 3;
+console.log("5 + 3 =", x);
+```
+@Eval.runJS
+````
+
+### Code Projects (Multiple Files)
+
+````markdown
+```html  index.html
+<!DOCTYPE html>
+<html>
+<head><script src="script.js"></script></head>
+<body><h1 id="demo">Hello</h1></body>
+</html>
+```
+```javascript  script.js
+document.getElementById("demo").innerHTML = "Changed!";
+```
+@Eval.runHTML
+````
+
+---
+
+## ASCII Art Diagrams
+
+LiaScript renders ASCII diagrams beautifully:
+
+````markdown
+```ascii
+    +--------+     +--------+
+    | Client |---->| Server |
+    +--------+     +--------+
+         |              |
+         v              v
+    +--------+     +--------+
+    | Cache  |     |   DB   |
+    +--------+     +--------+
+```
+````
+
+---
+
+## Surveys
+
+### Single Selection Survey
+
+```markdown
+How satisfied are you?
+
+[(very satisfied)]
+[(satisfied)]  
+[(neutral)]
+[(unsatisfied)]
+[(very unsatisfied)]
+```
+
+### Multiple Selection Survey
+
+```markdown
+What topics interest you?
+
+[[AI]]
+[[Web Development]]
+[[Data Science]]
+[[Mobile Apps]]
+```
+
+### Text Survey
+
+```markdown
+What suggestions do you have?
+
+[[___]]
+```
+
+---
+
+## Tasks / Checklists
+
+```markdown
+- [X] Completed task
+- [ ] Incomplete task  
+- [ ] Another task
+```
+
+---
+
+## Formulas (LaTeX)
+
+### Inline Math
+
+```markdown
+The formula $E = mc^2$ changed physics.
+```
+
+### Block Math
+
+```markdown
+$$
+\int_0^\infty e^{-x^2} dx = \frac{\sqrt{\pi}}{2}
+$$
+```
+
+---
+
+## Metadata Reference
+
+Essential header fields:
+
+```markdown
+<!--
+author:   Name (required for credit)
+email:    email@example.com
+version:  1.0.0 (major.minor.patch)
+language: en (UI language: en, de, fr, es, etc.)
+narrator: US English Female (TTS voice)
+
+comment:  Course description for preview cards
+
+logo:     URL to course logo/image
+icon:     URL to custom icon
+
+mode:     Presentation (default mode)
+dark:     true (default to dark theme)
+
+import:   URL to import macros from another course
+link:     URL to external CSS
+script:   URL to external JavaScript
+-->
+```
+
+---
+
+## Best Practices for Course Creation
+
+### 1. Structure First
+- Plan your sections before writing content
+- Each `#` section = one "slide" or learning unit
+- Use `##` subsections to organize within slides
+
+### 2. Progressive Disclosure
+- Use animations to reveal content gradually
+- Don't overwhelm learners with too much at once
+- `{{1}}`, `{{2}}` etc. to sequence information
+
+### 3. Active Learning
+- Add quizzes after each major concept
+- Use hints and explanations generously
+- Mix quiz types for engagement
+
+### 4. Accessibility
+- Provide alt text for images
+- Use narrator comments for audio description
+- Structure content logically with headings
+
+### 5. Engagement
+- Include multimedia where relevant
+- Add ASCII diagrams for technical concepts
+- Use galleries for visual topics
+
+### 6. Testing Your Course
+- Preview at: https://liascript.github.io/course/?YOUR_URL
+- Use the LiveEditor: https://liascript.github.io/LiveEditor/
+- Test all three display modes
+
+---
+
+## Output Guidelines
+
+When generating LiaScript courses:
+
+1. **Always include a complete header** with author, language, narrator, and comment
+2. **Use proper blank line spacing** - LiaScript is whitespace-sensitive
+3. **Test quiz syntax carefully** - brackets and parentheses must be exact
+4. **Include narrator comments** for key explanations (improves accessibility)
+5. **Add hints to quizzes** to help struggling learners
+6. **Use animations sparingly** - they should enhance, not distract
+7. **Save as `.md` file** - the course IS the Markdown file
+
+For complex features (macros, custom scripts, imports), consult `references/advanced.md`.
