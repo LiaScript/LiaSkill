@@ -58,3 +58,4 @@ Describe your topic and audience, and the AI assistant will generate a complete 
 - [LiaScript docs](https://github.com/LiaScript/docs)
 - [LiaScript LiveEditor](https://liascript.github.io/LiveEditor/)
 - [Template library](https://github.com/liaTemplates)
+- [Claude skills documentation](https://code.claude.com/docs/en/skills)
