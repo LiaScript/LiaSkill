@@ -556,6 +556,9 @@ icon:     URL to custom icon
 mode:     Presentation (default mode)
 dark:     true (default to dark theme)
 
+classroom: disable (hide the real-time classroom button)
+sharing:   false (hide the share button)
+
 import:   URL to import macros from another course
 link:     URL to external CSS
 script:   URL to external JavaScript
