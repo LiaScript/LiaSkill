@@ -424,6 +424,28 @@ Supports: YouTube, Vimeo, PeerTube, DailyMotion, TeacherTube, and direct video f
 ??[Description](https://example.com/interactive-widget)
 ```
 
+### QR Codes
+
+Name a link `qr-code` to render it as a QR code:
+
+```markdown
+[qr-code](https://LiaScript.github.io)
+```
+
+Add an optional caption as the link title:
+
+```markdown
+[qr-code](https://LiaScript.github.io "Scan to visit the LiaScript website")
+```
+
+### Course Preview Cards
+
+Name a link `preview-lia` to render a rich preview card for another LiaScript course (uses the raw GitHub URL):
+
+```markdown
+[preview-lia](https://raw.githubusercontent.com/LiaScript/docs/master/README.md)
+```
+
 ### Galleries
 
 Place multiple media items in a single paragraph:
