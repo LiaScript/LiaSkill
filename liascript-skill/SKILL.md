@@ -407,6 +407,76 @@ Users can toggle between table view and chart view.
 
 ---
 
+## Reactive Scripts (`<script>` Inline Elements)
+
+Inline `<script>` tags are interactive elements — they render their return value directly in the page and re-execute whenever their inputs change.
+
+### Interactive Inputs
+
+Attach an `input` attribute to turn the script into a UI control. The current value is available as `@input`:
+
+```markdown
+Slider: <script input="range" min="0" max="100" value="50" output="myVal">@input</script>
+
+Text:   <script input="text" value="hello">
+"You typed: @input"
+</script>
+
+Number: <script input="number" min="0" max="1000" value="1">
+let i = @input
+"Square: " + i * i
+</script>
+```
+
+Common `input` types: `range`, `text`, `number`, `button`, `submit`, `select`.
+
+### Linking Scripts Together
+
+Use `output="name"` on one script and `@input(\`name\`)` in another. The second script re-runs whenever the first changes:
+
+```markdown
+$a =$ <script input="range" min="1" max="10" value="2" output="a">@input</script>
+$b =$ <script input="range" min="1" max="10" value="3" output="b">@input</script>
+
+<script run-once>
+"Result: " + (@input(`a`) * @input(`b`))
+</script>
+```
+
+`run-once` means the script only re-executes when its referenced `@input(...)` values change, not on every page render.
+
+### Return Types
+
+The last expression determines what is rendered:
+
+```markdown
+<!-- plain string -->
+<script>"Hello World"</script>
+
+<!-- HTML -->
+<script>"HTML: <b>bold text</b>"</script>
+
+<!-- LiaScript Markdown -->
+<script>"LIASCRIPT: ## Dynamic Heading"</script>
+```
+
+### Async Results (`send.lia`)
+
+For async operations (fetch, setTimeout), return `"LIA: wait"` immediately and send the result later:
+
+```markdown
+<script>
+fetch("https://api.example.com/data")
+  .then(r => r.json())
+  .then(d => send.lia("LIASCRIPT: **" + d.value + "**"))
+  .catch(() => send.lia("error loading data"))
+
+"LIA: wait"
+</script>
+```
+
+---
+
 ## Code Blocks
 
 ### Syntax Highlighted Code
