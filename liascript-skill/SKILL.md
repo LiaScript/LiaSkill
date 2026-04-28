@@ -393,17 +393,63 @@ This creates an automatic gallery.
 
 ### Data Visualization
 
-Tables can automatically become charts! Add data and LiaScript visualizes it:
+Tables automatically become charts based on their data shape. Users can toggle between table and chart view.
+
+**Auto-detected chart types:**
+
+| Table shape | Chart type |
+|---|---|
+| First column is text, one numeric column | BarChart |
+| First column is text, many numeric columns | Radar or Parallel |
+| First column is numeric, no duplicates | LinePlot |
+| First column is numeric, with duplicates | ScatterPlot |
+| Two columns only | PieChart |
+| Coordinate-like header + first column | HeatMap |
+
+**Force a specific chart type** with a comment before the table:
 
 ```markdown
-| Year | Sales | Profit |
-|------|------:|-------:|
-| 2020 |   100 |     20 |
-| 2021 |   150 |     35 |
-| 2022 |   200 |     50 |
+<!-- data-type="BarChart" -->
+| Language | Users |
+|----------|------:|
+| Python   |   100 |
+| JS       |    80 |
+| Rust     |    40 |
 ```
 
-Users can toggle between table view and chart view.
+Supported `data-type` values: `LinePlot`, `ScatterPlot`, `BoxPlot`, `BarChart`, `Radar`, `PieChart`, `Funnel`, `HeatMap`, `Parallel`, `Graph`, `Sankey`, `Map`.
+
+**Customize labels and display:**
+
+```markdown
+<!--
+data-type="LinePlot"
+data-title="Revenue over Time"
+data-xlabel="Year"
+data-ylabel="USD (millions)"
+data-show
+-->
+| Year | Revenue |
+|-----:|--------:|
+| 2020 |      12 |
+| 2021 |      18 |
+| 2022 |      27 |
+```
+
+- `data-title` — chart title
+- `data-xlabel` / `data-ylabel` — axis labels
+- `data-show` — open in chart view by default instead of table view
+- `data-transpose` — swap rows and columns
+
+**Map visualization** requires a GeoJSON source:
+
+```markdown
+<!-- data-type="map" data-src="https://code.highcharts.com/mapdata/custom/europe.geo.json" -->
+| Country | Value |
+|---------|------:|
+| Germany |    82 |
+| France  |    67 |
+```
 
 ---
 
