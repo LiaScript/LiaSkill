@@ -841,6 +841,30 @@ $$
 
 ---
 
+## Footnotes
+
+Attach a marker in the text and define the body at the end of the section. The marker can be a number, word, or emoji:
+
+```markdown
+Something[^1] important[^2] to note[^🦶].
+
+[^1]: **Something** is a concept in ontology referring to any entity.
+
+[^2]: > Blockquotes and other Markdown elements work inside footnotes too.
+
+[^🦶]: Any marker works — numbers are just a convention.
+```
+
+Clicking a footnote marker opens it in a modal. In Textbook mode footnotes are shown inline at the bottom of the section.
+
+**Inline footnote** — for short single-line notes, skip the definition block:
+
+```markdown
+See the W3C spec[^spec](The Web standard defining HTML5 semantics).
+```
+
+---
+
 ## Text Formatting Extensions
 
 Beyond standard Markdown, LiaScript adds:
