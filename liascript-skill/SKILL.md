@@ -799,6 +799,46 @@ $$
 
 ---
 
+## Text Formatting Extensions
+
+Beyond standard Markdown, LiaScript adds:
+
+### Extra Inline Styles
+
+```markdown
+~~underline~~
+~~~strikethrough and underline~~~
+^superscript^
+```
+
+All combinable with standard bold/italic: `**~~bold underline~~**`, `*^italic superscript^*`
+
+### Typography Shortcuts
+
+```markdown
+-- en dash
+--- em dash
+... ellipsis (→ Unicode …)
+```
+
+Single and double quotes are auto-converted to typographic curly quotes based on the course `language:` setting. To override per-block use `<q lang="de">...</q>`.
+
+### Arrow Shortcuts
+
+```markdown
+-> ->> >-> <- <-< <<- <-> => <= <=>
+--> <-- <--> ==> <== <==>
+~> <~
+```
+
+### Smiley Shortcuts
+
+```markdown
+:-) ;-) :-D :-O :-( :-| :-/ :-P :-* :') :'(
+```
+
+---
+
 ## Metadata Reference
 
 Essential header fields:
