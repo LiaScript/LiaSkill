@@ -598,6 +598,53 @@ console.log(greet("World"));
 
 ---
 
+## SVG Graphics
+
+### Inline SVG
+
+Write raw `<svg>` tags directly in the Markdown — LiaScript renders them as vector graphics:
+
+```markdown
+<svg viewBox="0 0 200 100">
+  <circle cx="50" cy="50" r="40" fill="lightblue" stroke="blue" stroke-width="2"/>
+  <text x="50" y="55" font-size="10" text-anchor="middle">Circle</text>
+
+  <rect x="110" y="10" width="80" height="80" fill="lightgreen" stroke="green" stroke-width="2"/>
+  <text x="150" y="55" font-size="10" text-anchor="middle">Rectangle</text>
+</svg>
+```
+
+SVG scales to full available width automatically.
+
+### Embedding LiaScript Inside SVG (`<foreignObject>`)
+
+Use `<foreignObject>` to place rendered Markdown or math at specific coordinates inside an SVG. Always define `x`, `y`, `width`, and `height`:
+
+```markdown
+<svg viewBox="0 0 280 200">
+
+<foreignObject x="130" y="0" width="150" height="80">
+Circumference:
+
+$$C = 2 \pi r$$
+</foreignObject>
+
+<circle cx="100" cy="100" r="80" fill="lightblue" stroke="blue" stroke-width="2"/>
+<line x1="100" y1="100" x2="180" y2="100" stroke="red" stroke-width="2"/>
+
+<foreignObject x="55" y="110" width="100" height="80">
+Area:
+
+$$A = \pi r^2$$
+</foreignObject>
+
+</svg>
+```
+
+Any LiaScript content works inside `<foreignObject>`: math, animations, quizzes, or even other SVGs.
+
+---
+
 ## ASCII Art Diagrams
 
 LiaScript renders ASCII diagrams beautifully:
