@@ -29,13 +29,13 @@ Let's get started with the basics.
 
 By the end of this course, you will be able to:
 
-{{1}}
+     {{1}}
 - Understand the fundamentals of [topic]
 
-{{2}}
+     {{2}}
 - Apply [skill] in practical scenarios
 
-{{3}}
+     {{3}}
 - Evaluate and analyze [concept]
 
 ## Section 1: Introduction
@@ -99,7 +99,7 @@ version:  1.0.0
 language: en
 narrator: US English Male
 
-import: https://raw.githubusercontent.com/LiaTemplates/Pyodide/main/README.md
+import: https://raw.githubusercontent.com/LiaTemplates/Pyodide/master/README.md
 
 comment:  Learn [programming language] through hands-on exercises.
 -->
@@ -118,7 +118,7 @@ print("Hello, World!")
 ```
 @Pyodide.eval
 
-{{1}}
+     {{1}}
 Try modifying the message above and running it again!
 
 ### Variables
@@ -214,9 +214,9 @@ comment:  Learn basic [language] vocabulary and phrases.
 
 | [Language] | English | Audio |
 |------------|---------|-------|
-| Hola | Hello | {{!> Spanish Female}}{Hola} |
-| Buenos días | Good morning | {{!> Spanish Female}}{Buenos días} |
-| Buenas noches | Good night | {{!> Spanish Female}}{Buenas noches} |
+| Hola | Hello | {!> Spanish Female}{Hola} |
+| Buenos días | Good morning | {!> Spanish Female}{Buenos días} |
+| Buenas noches | Good night | {!> Spanish Female}{Buenas noches} |
 
 ### Practice
 
@@ -339,16 +339,16 @@ Double the mass means double the energy.
 
 Problem: Calculate the energy of 2 kg of matter.
 
-{{1}}
+     {{1}}
 **Step 1:** Identify known values
 - $m = 2$ kg
 - $c = 3 \times 10^8$ m/s
 
-{{2}}
+     {{2}}
 **Step 2:** Apply the formula
 $$E = mc^2 = 2 \times (3 \times 10^8)^2$$
 
-{{3}}
+     {{3}}
 **Step 3:** Calculate
 $$E = 2 \times 9 \times 10^{16} = 1.8 \times 10^{17} \text{ J}$$
 ```
