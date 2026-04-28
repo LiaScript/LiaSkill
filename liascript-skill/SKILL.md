@@ -625,73 +625,9 @@ data-show
 
 ---
 
-## Reactive Scripts (`<script>` Inline Elements)
+## Reactive Scripts
 
-Inline `<script>` tags are interactive elements — they render their return value directly in the page and re-execute whenever their inputs change.
-
-### Interactive Inputs
-
-Attach an `input` attribute to turn the script into a UI control. The current value is available as `@input`:
-
-```markdown
-Slider: <script input="range" min="0" max="100" value="50" output="myVal">@input</script>
-
-Text:   <script input="text" value="hello">
-"You typed: @input"
-</script>
-
-Number: <script input="number" min="0" max="1000" value="1">
-let i = @input
-"Square: " + i * i
-</script>
-```
-
-Common `input` types: `range`, `text`, `number`, `button`, `submit`, `select`.
-
-### Linking Scripts Together
-
-Use `output="name"` on one script and `@input(\`name\`)` in another. The second script re-runs whenever the first changes:
-
-```markdown
-$a =$ <script input="range" min="1" max="10" value="2" output="a">@input</script>
-$b =$ <script input="range" min="1" max="10" value="3" output="b">@input</script>
-
-<script run-once>
-"Result: " + (@input(`a`) * @input(`b`))
-</script>
-```
-
-`run-once` means the script only re-executes when its referenced `@input(...)` values change, not on every page render.
-
-### Return Types
-
-The last expression determines what is rendered:
-
-```markdown
-<!-- plain string -->
-<script>"Hello World"</script>
-
-<!-- HTML -->
-<script>"HTML: <b>bold text</b>"</script>
-
-<!-- LiaScript Markdown -->
-<script>"LIASCRIPT: ## Dynamic Heading"</script>
-```
-
-### Async Results (`send.lia`)
-
-For async operations (fetch, setTimeout), return `"LIA: wait"` immediately and send the result later:
-
-```markdown
-<script>
-fetch("https://api.example.com/data")
-  .then(r => r.json())
-  .then(d => send.lia("LIASCRIPT: **" + d.value + "**"))
-  .catch(() => send.lia("error loading data"))
-
-"LIA: wait"
-</script>
-```
+Inline `<script>` tags render their return value in the page and re-execute when inputs change. Use them for interactive sliders, linked calculations, and async data. See `references/advanced.md` for full syntax.
 
 ---
 
@@ -772,48 +708,7 @@ console.log(greet("World"));
 
 ## SVG Graphics
 
-### Inline SVG
-
-Write raw `<svg>` tags directly in the Markdown — LiaScript renders them as vector graphics:
-
-```markdown
-<svg viewBox="0 0 200 100">
-  <circle cx="50" cy="50" r="40" fill="lightblue" stroke="blue" stroke-width="2"/>
-  <text x="50" y="55" font-size="10" text-anchor="middle">Circle</text>
-
-  <rect x="110" y="10" width="80" height="80" fill="lightgreen" stroke="green" stroke-width="2"/>
-  <text x="150" y="55" font-size="10" text-anchor="middle">Rectangle</text>
-</svg>
-```
-
-SVG scales to full available width automatically.
-
-### Embedding LiaScript Inside SVG (`<foreignObject>`)
-
-Use `<foreignObject>` to place rendered Markdown or math at specific coordinates inside an SVG. Always define `x`, `y`, `width`, and `height`:
-
-```markdown
-<svg viewBox="0 0 280 200">
-
-<foreignObject x="130" y="0" width="150" height="80">
-Circumference:
-
-$$C = 2 \pi r$$
-</foreignObject>
-
-<circle cx="100" cy="100" r="80" fill="lightblue" stroke="blue" stroke-width="2"/>
-<line x1="100" y1="100" x2="180" y2="100" stroke="red" stroke-width="2"/>
-
-<foreignObject x="55" y="110" width="100" height="80">
-Area:
-
-$$A = \pi r^2$$
-</foreignObject>
-
-</svg>
-```
-
-Any LiaScript content works inside `<foreignObject>`: math, animations, quizzes, or even other SVGs.
+Write raw `<svg>` tags directly in Markdown. Use `<foreignObject>` to embed rendered Markdown or math at specific coordinates inside an SVG. See `references/advanced.md` for full examples.
 
 ---
 
