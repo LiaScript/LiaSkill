@@ -241,6 +241,35 @@ Use `[[!]]` for fully custom quiz logic. There is **no input field** — the scr
 
 `@input` is only set when the learner clicks the **resolve** button (its value becomes `"true"`), not from any text field. Use `[[!]]` for challenges where the developer controls state externally, checks external APIs, or defines custom interaction via other scripts.
 
+### Quiz Configuration
+
+Add a comment **directly above the quiz options** (not above the question) to control behavior. Each attribute goes in its own comment:
+
+```markdown
+Are the options shuffled?
+
+<!-- data-randomize -->
+- [(X)] Yes
+- [( )] No
+
+What happens after 3 wrong answers?
+
+<!-- data-max-trials="3" -->
+[( )] Nothing
+[(X)] The quiz auto-solves
+
+Can you find the solution button?
+
+<!-- data-solution-button="off" -->
+[( )] YES
+[(X)] NO
+```
+
+- `data-randomize` — shuffle option order on each load
+- `data-max-trials="3"` — auto-solve after N wrong attempts
+- `data-solution-button="off"` — hide the solve button entirely
+- `data-solution-button="3"` — show solve button only after 3 failed attempts
+
 ### Quiz Hints & Explanations
 
 Add hints with `[[?]]` and explanations with `***`:
@@ -318,6 +347,18 @@ A range hides the content after the end step:
 
 ```markdown
 This {1-2}{appears at step 1, gone at step 3} continues.
+```
+
+### Combined Animation + Auto-Play TTS
+
+Add `|>` to an animation step to both reveal the block AND read it aloud at that step:
+
+```markdown
+     {{1 |>}}
+This appears at step 1 and is spoken automatically.
+
+     {{2 |>}}
+This appears at step 2 and is also spoken.
 ```
 
 ### Combined Animation + TTS
@@ -443,6 +484,12 @@ See full list in `references/voices.md`.
 ![Alt text](url "Optional title/caption")
 ```
 
+Control size with an inline style comment directly after the image tag (no blank line):
+
+```markdown
+![Alt text](url)<!-- style="width: 50%" -->
+```
+
 ### Audio
 
 ```markdown
@@ -487,7 +534,7 @@ Name a link `preview-lia` to render a rich preview card for another LiaScript co
 
 ### Galleries
 
-Place multiple media items in a single paragraph:
+Place multiple media items in a single paragraph (no blank lines between them):
 
 ```markdown
 ![Image 1](url1)
@@ -495,7 +542,13 @@ Place multiple media items in a single paragraph:
 ![Image 3](url3)
 ```
 
-This creates an automatic gallery.
+Mix images, audio, and video freely in one gallery:
+
+```markdown
+![Photo](img.jpg)
+?[Audio](audio.mp3)
+!?[Video](https://www.youtube.com/watch?v=VIDEO_ID)
+```
 
 ---
 
@@ -1053,8 +1106,11 @@ repository: https://github.com/user/repo (link to course source)
 edit:       true (show edit button linking to the live editor with the course source loaded)
 
 import:   URL to import macros from another course
+import:   URL to a second template (multiple allowed)
 link:     URL to external CSS
+link:     URL to a second stylesheet (multiple allowed)
 script:   URL to external JavaScript
+script:   URL to a second script (multiple allowed)
 
 @onload
 // JS executed once when the course initializes
