@@ -39,6 +39,22 @@ More content with interactive elements...
 - **Subsections**: Use `##`, `###`, etc. for nested content
 - **Blocks**: Paragraphs, lists, tables, code, etc. separated by blank lines
 
+### Local Sub-Titles (No TOC Entry)
+
+Use underline syntax for headings that appear visually but are **not added to the table of contents**:
+
+```markdown
+## Section Title
+
+Local Subsection
+================
+
+Local Sub-SubSection
+--------------------
+```
+
+`=` creates a heading one level below the current section; `-` creates one two levels below.
+
 ### Three Display Modes
 
 LiaScript supports three presentation modes users can switch between:
