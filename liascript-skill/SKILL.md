@@ -940,6 +940,44 @@ Clicking a footnote marker opens it in a modal. In Textbook mode footnotes are s
 See the W3C spec[^spec](The Web standard defining HTML5 semantics).
 ```
 
+### Formula Macros
+
+**Local** — define inside a formula, valid only within that expression:
+
+```markdown
+$ \def\foo{x^2} \foo + \foo $
+
+$ \gdef\bar#1{#1^2} \bar{y} + \bar{y} $
+```
+
+**Global** — define in the course header with `formula:`, reusable in all formulas. The first word is the macro name (leading `\` optional), the rest is the body:
+
+```markdown
+<!--
+author: Your Name
+
+formula:  foo   {x^2}
+formula:  \bar  {#1^2}
+-->
+
+$ \foo + \foo $
+
+$ \bar{y} + \bar{y} $
+```
+
+### Chemical Formulas
+
+Use `\ce{...}` inside standard math delimiters — no imports needed, mhchem is built in:
+
+```markdown
+Inline: $\ce{H2O}$
+
+Block:
+$$\ce{CO2 + C -> 2 CO}$$
+
+$$\ce{Hg^2+ ->[I-] HgI2 ->[I-] [Hg^{II}I4]^2-}$$
+```
+
 ---
 
 ## Text Formatting Extensions
