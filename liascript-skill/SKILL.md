@@ -83,34 +83,50 @@ Which are programming languages?
 
 ### Selection Quiz (Dropdown)
 
-```markdown
-The sky is usually...
+Inline dropdown — wrap the correct option in parentheses:
 
-[[ blue | (red) | green ]]
+```markdown
+The sky is usually [[ (blue) | red | green ]].
 ```
 
-Use parentheses around the correct option: `(correct answer)`
+Selections work inline within a sentence, not as a standalone block. Options are separated by `|` and the correct one is wrapped in `(...)`:
+
+```markdown
+Water consists of [[ (hydrogen) | oxygen | carbon ]] and oxygen atoms.
+```
 
 ### Matrix Quiz
 
-Combine single and multiple choice in a table:
+The header row defines the column labels (use `[[ ]]` double brackets to wrap the whole header). Each body row is a quiz vector:
+
+- `( )` / `(X)` → **single-choice** (radio button) — only one answer per row
+- `[ ]` / `[X]` → **multi-choice** (checkbox) — multiple answers per row
 
 ```markdown
-Match the capitals:
+[[male (der)] (female [die]) [neuter (das)]]
+[    [X]           [ ]             [ ]     ]  Mann - German for man
+[    ( )           (X)             ( )     ]  Frau - German for woman
+[    [X]           [ ]             [ ]     ]  Junge - German for boy
+[    ( )           ( )             (X)     ]  Mädchen - German for girl
+```
 
-[ [Germany] [France] [Italy] ]
-[    (X)      ( )      ( )   ] Berlin
-[    ( )      (X)      ( )   ] Paris  
-[    ( )      ( )      (X)   ] Rome
+Single-choice example (all rows use `( )`):
+
+```markdown
+[[Berlin] [Paris] [Rome]]
+[  (X)      ( )    ( )  ] Germany
+[  ( )      (X)    ( )  ] France
+[  ( )      ( )    (X)  ] Italy
 ```
 
 ### Gap Text Quiz
 
-Embed quizzes inline within paragraphs:
+Embed text-input and dropdown quizzes inline within any paragraph:
 
 ```markdown
-The chemical formula for water is [[H2O]] and it consists of 
-[[ (hydrogen) | oxygen | carbon ]] and oxygen atoms.
+The capital of France is [[Paris]] and the capital of Germany is [[Berlin]].
+
+The fastest land animal is the [[ (cheetah) | lion | tiger ]].
 ```
 
 ### Quiz Hints & Explanations
