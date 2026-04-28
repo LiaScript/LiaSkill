@@ -129,6 +129,19 @@ The capital of France is [[Paris]] and the capital of Germany is [[Berlin]].
 The fastest land animal is the [[ (cheetah) | lion | tiger ]].
 ```
 
+### Generic Quiz (Script-Driven)
+
+Use `[[!]]` for fully custom quiz logic. There is **no input field** — the script itself decides whether the quiz is solved. The last expression must evaluate to `true` (correct) or `false` (incorrect):
+
+```markdown
+[[!]]
+<script>
+  Math.random() < 0.2
+</script>
+```
+
+`@input` is only set when the learner clicks the **resolve** button (its value becomes `"true"`), not from any text field. Use `[[!]]` for challenges where the developer controls state externally, checks external APIs, or defines custom interaction via other scripts.
+
 ### Quiz Hints & Explanations
 
 Add hints with `[[?]]` and explanations with `***`:
