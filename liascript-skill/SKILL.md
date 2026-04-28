@@ -374,14 +374,53 @@ This will be spoken in a British male voice.
 Das wird auf Deutsch gesprochen.
 ```
 
-### Playback Button
+### Playback Blocks
 
-Add `!>` for a clickable playback button:
+`{{|>}}` auto-plays the block when reached in Presentation mode. `{{!>}}` shows a click-to-play button instead:
 
 ```markdown
-{{!>}}
-Click the speaker icon to hear this text read aloud.
+     {{|>}}
+This entire paragraph will be read aloud automatically.
+
+     {{!> Australian Female}}
+This one only plays when the user clicks the speaker icon.
 ```
+
+Group multiple blocks into one playback unit with `****`:
+
+```markdown
+     {{|>}}
+************************************
+This paragraph and the list below
+are spoken together as one unit.
+
+- Item one
+- Item two
+
+************************************
+```
+
+### Inline Playback
+
+Use `{!>}{text}` for a play button inline — great for vocabulary or conjugation tables:
+
+```markdown
+{!>}{Hello} | {!> Deutsch Male}{Hallo} | {!> Russian Female}{Привет}
+```
+
+With a voice: `{!> UK English Male}{text}`. The `|>` variant auto-plays; `!>` requires a click.
+
+### Hidden TTS Comments
+
+Wrap a TTS comment inside an HTML comment to speak it aloud **without showing it** to the learner in any mode:
+
+```markdown
+<!-- --{{1}}--
+This is spoken at step 1 but never displayed to the learner.
+-->
+```
+
+Useful for adding narration that would be redundant or distracting as visible text.
 
 ### Available Voices
 
