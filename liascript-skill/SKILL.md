@@ -129,6 +129,47 @@ The capital of France is [[Paris]] and the capital of Germany is [[Berlin]].
 The fastest land animal is the [[ (cheetah) | lion | tiger ]].
 ```
 
+### Gap Text in Any Block
+
+Gap-text quizzes (`[[answer]]` and `[[(correct)|wrong|wrong]]`) work inside any Markdown block, not just paragraphs:
+
+**Styled paragraph** — Markdown formatting wraps the inputs:
+
+```markdown
+__I (learn) [[ have been learning ]] English for seven years now.__
+But last year I (not / work) [[ was not working ]] hard enough,
+that's why my marks (not / be) _[[ were not ]]_ really that good.
+```
+
+**Blockquote** — attribution as a selection:
+
+```markdown
+> "The only way to do great work is to love what you do."
+>
+> -- By [[ Dieter Nuhr | (Steve Jobs) | Homer Simpson ]]
+```
+
+**Table** — entire rows of fill-in-the-blank:
+
+```markdown
+| Verb   | Person | Präsens  | Partizip II |
+|--------|:------:|:--------:|:-----------:|
+| gehen  | Ich    | [[ werde ]] | [[ gegangen ]] |
+| sagen  | Du     | [[ wirst ]] | [[ gesagt ]]   |
+```
+
+**Alongside ASCII art** — quiz below a diagram:
+
+````markdown
+``` ascii
+.----------.      .----------.
+| ⭐       |      |  ⭐ ⭐   |
+'----------'      '----------'
+```
+
+[[ 1 ]] + [[ 2 ]] = [[ 3 ]]
+````
+
 ### Generic Quiz (Script-Driven)
 
 Use `[[!]]` for fully custom quiz logic. There is **no input field** — the script itself decides whether the quiz is solved. The last expression must evaluate to `true` (correct) or `false` (incorrect):
