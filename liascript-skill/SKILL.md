@@ -433,35 +433,61 @@ LiaScript renders ASCII diagrams beautifully:
 
 ## Surveys
 
-### Single Selection Survey
+Surveys are quizzes without a correct answer. Use **4-space indentation** (or a list with `-`) for all survey options.
+
+### Single-Choice Survey
+
+Use a number or label inside `(...)` as the variable identifier:
 
 ```markdown
 How satisfied are you?
 
-[(very satisfied)]
-[(satisfied)]  
-[(neutral)]
-[(unsatisfied)]
-[(very unsatisfied)]
+    [(1)] Very satisfied
+    [(2)] Satisfied
+    [(3)] Neutral
+    [(4)] Unsatisfied
 ```
 
-### Multiple Selection Survey
+Or use descriptive labels (shown as categorical values in classroom mode):
+
+```markdown
+How satisfied are you?
+
+- [(very good)]      I like it very much
+- [(good)]           It is ok
+- [(bad)]            I don't like it
+- [(something else)] I am not sure
+```
+
+### Multiple-Choice Survey
 
 ```markdown
 What topics interest you?
 
-[[AI]]
-[[Web Development]]
-[[Data Science]]
-[[Mobile Apps]]
+    [[AI]]
+    [[Web Development]]
+    [[Data Science]]
+    [[Mobile Apps]]
 ```
 
-### Text Survey
+### Text Survey (Single Line)
+
+Use at least 3 underscores as the placeholder. Must be indented 4 spaces:
 
 ```markdown
-What suggestions do you have?
+What is your reaction?
 
-[[___]]
+    [[___]]
+```
+
+### Text Survey (Textarea / Multi-Line)
+
+Repeat `___` groups (separated by spaces) to get a multi-line textarea — the number of groups sets the number of rows:
+
+```markdown
+Please describe your opinion in a few sentences:
+
+    [[___ ___ ___ ___]]
 ```
 
 ---
