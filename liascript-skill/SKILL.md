@@ -647,7 +647,7 @@ Any LiaScript content works inside `<foreignObject>`: math, animations, quizzes,
 
 ## ASCII Art Diagrams
 
-LiaScript renders ASCII diagrams beautifully:
+LiaScript renders ASCII diagrams beautifully. Use ` ```ascii ` or open the block with 10+ backticks:
 
 ````markdown
 ```ascii
@@ -661,6 +661,52 @@ LiaScript renders ASCII diagrams beautifully:
     +--------+     +--------+
 ```
 ````
+
+### Styling
+
+Add a `<!-- style="..." -->` comment before the block to control size, alignment, or SVG colors:
+
+````markdown
+<!-- style="max-width: 400px; stroke: green;" -->
+```ascii
+A ----> B ----> C
+```
+````
+
+### Title / Caption
+
+Add a title after the language tag — it renders as a caption below the diagram:
+
+````markdown
+```ascii  Fig.: System Architecture
++--------+     +--------+
+| Client |---->| Server |
++--------+     +--------+
+```
+````
+
+### Embedding LiaScript Elements
+
+Place LiaScript content inside double quotes `"..."` within the ASCII art. Quoted content is rendered as a `foreignObject` overlaid on the diagram — use it for inline animations, math, or executable code:
+
+````markdown
+```ascii
+ 😀                                        😐
+  |      "{1}{_How are you?_}"             |
+  +---------------------------------------->|
+  |      "{2}{**Need to do math**}"        |
+  |<----------------------------------------+
+  | "              {{3}}                 " |
+  | "$$                                  " |
+  | "  x = \sqrt[3]{y}                   " |
+  | "$$                                  " |
+  +---------------------------------------->|
+```
+````
+
+- Single-line: `"content"` — one quoted string per line
+- Multi-line block: multiple `"..."` lines starting at the **same horizontal position** form a block
+- The longest line defines the block width
 
 ---
 
