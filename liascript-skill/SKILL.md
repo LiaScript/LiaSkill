@@ -48,6 +48,48 @@ LiaScript supports three presentation modes users can switch between:
 
 ---
 
+## Semantic HTML Tags
+
+### Multiple Headings on One Slide
+
+Each `#` heading starts a new slide. To place multiple subheadings on the **same slide** without splitting it, wrap them in `<section>` or `<article>`:
+
+```markdown
+# Slide Title
+
+<section>
+## Part One
+
+Content here...
+</section>
+
+<article>
+## Part Two
+
+More content here...
+</article>
+```
+
+Use `<section>` for grouping related content, `<article>` for self-contained blocks. Both produce the same visual result — the difference is semantic.
+
+### Preventing Markdown Parsing (`<lia-keep>`)
+
+Wrap raw HTML in `<lia-keep>` to prevent LiaScript from parsing it as Markdown. Useful for complex HTML tables, custom styles, or any HTML where indentation and formatting must be preserved exactly:
+
+```markdown
+<lia-keep>
+  <style>
+    table, td { border: 1px solid black; padding: 8px; }
+  </style>
+  <table>
+    <tr><td>Cell 1</td><td rowspan="2">Cell 2</td></tr>
+    <tr><td>Cell 3</td></tr>
+  </table>
+</lia-keep>
+```
+
+---
+
 ## Quizzes
 
 LiaScript provides powerful quiz types. Always place quiz elements on their own line with blank lines before/after.
