@@ -350,18 +350,36 @@ def hello():
 
 ### Executable Code
 
-Add a title and execution macro:
+Attach a `<script>@input</script>` tag directly after the code block (no blank line) to make it runnable:
 
 ````markdown
-```javascript  runnable.js
-console.log("This code runs in the browser!");
-let x = 5 + 3;
+```javascript
+var x = 5 + 3;
 console.log("5 + 3 =", x);
+// the last expression is the return value shown below the output
+x;
 ```
-@Eval.runJS
+<script>@input</script>
+````
+
+The **last expression** in the block is used as the return value displayed beneath the console output. Since `console.log` returns `undefined`, always end with a meaningful value or omit it if you only care about `console.log` output.
+
+For Python and other languages, import a template from LiaTemplates:
+
+````markdown
+<!--
+import: https://raw.githubusercontent.com/LiaTemplates/Pyodide/master/README.md
+-->
+
+```python
+print("Hello from Python!")
+```
+@Pyodide.eval
 ````
 
 ### Code Projects (Multiple Files)
+
+Name each file by adding the filename after the language tag. Use `@input(0)`, `@input(1)` etc. to reference each file by index:
 
 ````markdown
 ```html  index.html
@@ -374,7 +392,22 @@ console.log("5 + 3 =", x);
 ```javascript  script.js
 document.getElementById("demo").innerHTML = "Changed!";
 ```
-@Eval.runHTML
+<script>
+  // files are available as @input(0) and @input(1)
+  @input(0)
+</script>
+````
+
+Hidden files (prefixed with `-`) are included in execution but not shown to the learner:
+
+````markdown
+```javascript  -helper.js
+function greet(name) { return "Hello, " + name + "!"; }
+```
+```javascript  main.js
+console.log(greet("World"));
+```
+<script>@input(0)\n@input(1)</script>
 ````
 
 ---
