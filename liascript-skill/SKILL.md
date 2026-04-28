@@ -135,38 +135,89 @@ Day on May 8th and Victory over Japan Day on September 2nd.
 
 ### Basic Animations
 
-Use `{{step}}` to show content at specific animation steps:
+Use `{{step}}` to show content at specific animation steps. Indent the tag with 4+ spaces so other Markdown renderers display it as code (readable fallback):
 
 ```markdown
-{{1}}
+     {{1}}
 This appears on step 1.
 
-{{2}}
+     {{2}}
 This appears on step 2.
 
-{{3-5}}
-This appears on steps 3-5, then disappears.
+     {{3-5}}
+This appears on steps 3–5, then disappears.
 ```
 
 ### Grouped Animations
 
-Wrap multiple blocks in `****`:
+Wrap multiple blocks with a long line of asterisks (use 20+ asterisks as a horizontal rule). Place the animation tag on the line *above* the opening delimiter, with a blank line between the delimiter and content:
 
 ```markdown
-{{1}}
-****
+            {{1-2}}
+************************************
+
 Everything in here appears together:
 
 - Item 1
 - Item 2
 - A whole table or image
-****
+
+************************************
+```
+
+Alternatively, use `<section>` or `<article>` HTML tags as group delimiters:
+
+```markdown
+     {{2}}
+<section>
+
+Content block 1.
+
+Content block 2.
+
+</section>
 ```
 
 ### Inline Effects
 
+Inline animations use single braces for both the step and the content — `{step}{content}`:
+
 ```markdown
-This is {{1}}{visible on step 1} and {{2}}{this on step 2}.
+This is {1}{visible on step 1} and {2}{this on step 2}.
+```
+
+A range hides the content after the end step:
+
+```markdown
+This {1-2}{appears at step 1, gone at step 3} continues.
+```
+
+### Combined Animation + TTS
+
+A single step number triggers both a visual reveal and spoken text at the same time:
+
+```markdown
+     {{1}}
+This block appears at step 1.
+
+--{{1}}--
+And this is spoken aloud at step 1.
+```
+
+### CSS Transition Animations (animate.css)
+
+Add a CSS class comment directly before the animated block (requires loading the stylesheet in the header):
+
+```markdown
+<!-- class="animate__animated animate__backInUp" -->
+     {{1}}
+This slides in from below at step 1.
+```
+
+Header setup:
+
+```markdown
+link: https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css
 ```
 
 ---
@@ -448,7 +499,7 @@ script:   URL to external JavaScript
 ### 2. Progressive Disclosure
 - Use animations to reveal content gradually
 - Don't overwhelm learners with too much at once
-- `{{1}}`, `{{2}}` etc. to sequence information
+- `     {{1}}`, `     {{2}}` (indented 4+ spaces) to sequence information
 
 ### 3. Active Learning
 - Add quizzes after each major concept
