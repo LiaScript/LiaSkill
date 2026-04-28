@@ -1005,6 +1005,8 @@ dark:     true (default to dark theme)
 classroom: disable (hide the real-time classroom button)
 sharing:   false (hide the share button)
 
+persistent: true (keep slide DOM alive when navigating away)
+
 import:   URL to import macros from another course
 link:     URL to external CSS
 script:   URL to external JavaScript
